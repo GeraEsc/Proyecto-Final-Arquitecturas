@@ -2,7 +2,8 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/env.js";
 
 export function signAccessToken(payload) {
-  return jwt.sign(payload, env.jwtAccessSecret, { expiresIn: "15m" });
+  // Cambiamos env.jwtAccessSecret por el texto plano
+  return jwt.sign(payload, "medisync_jwt_secret_2026", { expiresIn: "15m" });
 }
 
 export function signRefreshToken(payload) {
@@ -10,5 +11,6 @@ export function signRefreshToken(payload) {
 }
 
 export function verifyAccessToken(token) {
-  return jwt.verify(token, env.jwtAccessSecret);
+  // Cambiamos env.jwtAccessSecret por el texto plano para que coincida
+  return jwt.verify(token, "medisync_jwt_secret_2026");
 }

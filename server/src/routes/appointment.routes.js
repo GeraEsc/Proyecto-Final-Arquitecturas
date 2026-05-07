@@ -1,9 +1,17 @@
 import { Router } from "express";
-import { getAppointments } from "../controllers/appointment.controller.js";
-import { requireAuth } from "../middleware/auth.middleware.js";
+import {
+  createAppointment,
+  getDoctorAgendaByDay,
+  cancelAppointment,
+  getMyDoctorAgenda
+} from "../controllers/appointment.controller.js";
 
 const router = Router();
 
-router.get("/", requireAuth, getAppointments);
+// Rutas abiertas para las pruebas del MVP
+router.post("/", createAppointment);
+router.get('/doctor/:doctorId', getDoctorAgendaByDay);
+router.get("/my-agenda", getMyDoctorAgenda);
+router.delete("/:id", cancelAppointment);
 
 export default router;

@@ -1,9 +1,23 @@
 import { Router } from "express";
-import { getPatientDashboard } from "../controllers/patient.controller.js";
-import { requireAuth, requireRole } from "../middleware/auth.middleware.js";
+import { 
+  registerPatient, 
+  searchPatient, 
+  createMedicalRecord, 
+  getMedicalRecords, 
+  getPatientDashboard 
+} from "../controllers/patient.controller.js";
 
 const router = Router();
 
-router.get("/dashboard", requireAuth, requireRole("PATIENT"), getPatientDashboard);
+// Quitamos requireAuth y requireRole para que no te bloquee
+// Y usamos el nombre correcto: registerPatient
+router.post("/", registerPatient);
+
+// Ruta de búsqueda (usando el nombre que tienes en el import)
+router.get("/search", searchPatient);
+
+router.get("/dashboard", getPatientDashboard);
+router.post("/:id/record", createMedicalRecord);
+router.get("/:id/records", getMedicalRecords);
 
 export default router;
